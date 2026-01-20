@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockly JS Studio</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Blockly scripts (Locked to v12.3.1) -->
+    <!-- We are using unpkg.com to load the scripts because it is a static web application -->
+    <script src="https://unpkg.com/blockly@12.3.1/blockly.min.js"></script>
+    <!-- Load the JS generator specifically (often separate) -->
+    <script src="https://unpkg.com/blockly@12.3.1/javascript_compressed.js"></script>
+</head>
+
+<body>
+
+    <header class="app-header">
+        <div class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span>Blockly JS Studio</span>
+        </div>
+        <div class="header-actions">
+            <!-- Github link or version can go here -->
+        </div>
+    </header>
+
+    <main class="app-container">
+        <!-- Top Section: Toolbox & Workspace -->
+        <section class="workspace-section">
+            <div id="blocklyDiv" class="blockly-container"></div>
+        </section>
+
+        <!-- Resizer Handle -->
+        <div id="panelResizer" class="panel-resizer"></div>
+
+        <!-- Bottom Section: Code & Output -->
+        <section class="bottom-panel" id="bottomPanel">
+            <div class="panel code-panel">
+                <div class="panel-header">
+                    <span class="panel-title">JavaScript Preview</span>
+                    <button id="btnCopy" class="icon-button small" title="Copy Code">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="panel-content">
+                    <pre><code id="codePreview" class="language-javascript">// Generated code will appear here...</code></pre>
+                </div>
+            </div>
+            <div class="panel output-panel">
+                <div class="panel-header">
+                    <span class="panel-title">Execution Results</span>
+                    <button id="clearOutputBtn" class="btn secondary small" title="Clear Logs"
+                        style="height: 24px; font-size: 0.75rem; padding: 0 8px; display:flex; align-items:center; gap:4px;">
+                        <span>Clear Logs</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M18 6L6 18M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="panel-content" id="outputConsole">
+                    <div class="placeholder-text">Run your code to see results...</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="controls-bar">
+        <div class="left-controls">
+            <button id="btnGenerate" class="btn primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2m5.66 0H14a2 2 0 0 1 2 2v3.34l1 1L23 7v10" />
+                </svg>
+                Generate Code
+            </button>
+            <button id="btnRun" class="btn success">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                Run
+            </button>
+        </div>
+
+        <div class="center-controls">
+            <button id="btnSave" class="btn secondary" title="Save to Local Storage">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                    <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                    <polyline points="7 3 7 8 15 8"></polyline>
+                </svg>
+                Save
+            </button>
+            <button id="btnLoad" class="btn secondary" title="Load from Local Storage">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Load
+            </button>
+            <button id="btnClear" class="btn secondary">Clear</button>
+        </div>
+
+        <div class="right-controls">
+            <div class="zoom-group">
+                <button id="btnZoomOut" class="icon-button" title="Zoom Out">-</button>
+                <button id="btnZoomReset" class="icon-button" title="Reset Zoom">1:1</button>
+                <button id="btnZoomIn" class="icon-button" title="Zoom In">+</button>
+            </div>
+            <button id="btnDelete" class="btn danger" title="Delete Selected">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Custom Blocks Definitions -->
+    <!-- Load scripts properly for file:// protocol (no modules) -->
+    <script src="src/theme.js"></script>
+    <script src="src/toolbox.js"></script>
+    <script src="src/blocks.js"></script>
+    <script src="src/generator.js"></script>
+    <script src="src/main.js"></script>
+</body>
+
+</html>
