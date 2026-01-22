@@ -33,7 +33,7 @@ function init() {
             minScale: 0.3,
             scaleSpeed: 1.2
         },
-        trashcan: true // Inspired by Demo
+        trashcan: true
     });
 
     // Handle resizing
@@ -41,7 +41,7 @@ function init() {
     onResize();
     Blockly.svgResize(workspace);
 
-    // Real-time Code Generation (Inspired by Demo)
+    // Real-time Code Generation
     workspace.addChangeListener((event) => {
         if (event.type === Blockly.Events.BLOCK_MOVE ||
             event.type === Blockly.Events.BLOCK_CHANGE ||
@@ -82,7 +82,7 @@ function setupControls() {
     document.getElementById('btnGenerate').addEventListener('click', generateCode);
     document.getElementById('btnRun').addEventListener('click', runCode);
     document.getElementById('btnClear').addEventListener('click', clearWorkspace);
-    document.getElementById('btnDelete').addEventListener('click', deleteSelected);
+
     document.getElementById('clearOutputBtn').addEventListener('click', clearOutput);
     document.getElementById('btnCopy').addEventListener('click', copyCode);
 
@@ -332,13 +332,7 @@ function clearWorkspace() {
     }
 }
 
-function deleteSelected() {
-    // Delete validation
-    const selected = Blockly.common.getSelected();
-    if (selected) {
-        selected.dispose(true); // checkHealing = true
-    }
-}
+
 
 function clearOutput() {
     const outputConsole = document.getElementById('outputConsole');
